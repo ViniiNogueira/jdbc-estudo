@@ -2,14 +2,14 @@ package application;
 
 import db.DB;
 
-import java.sql.*;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.sql.Statement;
 
 public class Program {
     public static void main(String[] args) {
-
-        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+        // atualizar o salario de um vendedor
 
         Connection connection = null;
         PreparedStatement ps = null;
@@ -17,44 +17,25 @@ public class Program {
         try {
             connection = DB.getConnection();
 
+            ps = connection.prepareStatement(
+                    "UPDATE seller "
+                    + " SET BaseSalary = BaseSalary + ? "
+                    + " WHERE "
+                    + " (DepartmentID = ? )");
 
-//             EXEMPLO: adicao de novo vendedor
-//            ps = connection.prepareStatement(
-//                    "INSERT INTO seller "
-//                    + " (Name , Email , BirthDate , BaseSalary , DepartmentID) "
-//                    + "VALUES "
-//                    + " (? , ? , ? , ?, ? ) ",
-//                    Statement.RETURN_GENERATED_KEYS);  // place holder -> lugar aonde vc preenche dps os valores (como sao 5 valores, serao 5 interrogacoes)
-//
-//                ps.setString(1 , "Vinicius Jr");
-//                ps.setString(2 , "vinicius@gmail.com");
-//                ps.setDate(3 , new java.sql.Date(sdf.parse("22/04/1985").getTime() ));
-//                ps.setDouble(4, 2500.00);
-//                ps.setInt(5 , 4);
+            ps.setDouble(1 , 500);
+            ps.setInt(2, 2);
 
-                ps = connection.prepareStatement(
-                        "INSERT INTO department (Name) VALUE ('D1') , ('D2')",
-                        Statement.RETURN_GENERATED_KEYS);
+            int linhasAfetadas = ps.executeUpdate();
 
-                //o execute update mostra quantas linhas foram alteradas
-                int linhasAfetadas = ps.executeUpdate();
-
-                if (linhasAfetadas > 0) {
-                    ResultSet rs = ps.getGeneratedKeys();
-                    while (rs.next()) {
-                        int id = rs.getInt(1);
-                        System.out.println("ID: " + id);
-                    }
-
-                } else {
-                    System.out.println("nenhuma linhas afetadas");
-                }
+            System.out.println("Linhas afetadas: " + linhasAfetadas);
 
         } catch (SQLException e) {
             e.printStackTrace();
         } finally {
             DB.closeStatement(ps);
             DB.closeConnection();
-            }
+        }
+
         }
     }
