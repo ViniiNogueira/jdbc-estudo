@@ -1,6 +1,7 @@
 package application;
 
 import db.DB;
+import db.DBintegrityException;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -9,29 +10,26 @@ import java.sql.Statement;
 
 public class Program {
     public static void main(String[] args) {
-        // atualizar o salario de um vendedor
 
         Connection connection = null;
         PreparedStatement ps = null;
 
         try {
             connection = DB.getConnection();
-
             ps = connection.prepareStatement(
-                    "UPDATE seller "
-                    + " SET BaseSalary = BaseSalary + ? "
+                    "DELETE FROM department "
                     + " WHERE "
-                    + " (DepartmentID = ? )");
+                    + " Id = ?");
 
-            ps.setDouble(1 , 500);
-            ps.setInt(2, 2);
+            ps.setInt(1 , 2);
+
 
             int linhasAfetadas = ps.executeUpdate();
 
             System.out.println("Linhas afetadas: " + linhasAfetadas);
 
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new DBintegrityException(e.getMessage());
         } finally {
             DB.closeStatement(ps);
             DB.closeConnection();
