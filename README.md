@@ -14,8 +14,8 @@ Projeto de estudo para praticar conexão com banco de dados em Java usando JDBC 
 ## 📁 Estrutura do projeto
 
 src/main/java/
-├── db/→ conexão e exceções customizadas
-└── application/→ classe de teste/execução
+ db/→ conexão e exceções customizadas
+ application/→ classe de teste/execução
 
 ## ⚙️ Como rodar
 
