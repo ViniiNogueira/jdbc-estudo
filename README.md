@@ -2,7 +2,7 @@
 
 Projeto de estudo para praticar conexão com banco de dados em Java usando JDBC puro, sem frameworks.
 
-## 🎯 Objetivo
+## Objetivo
  Entender e aprender concetios basicos da conexao de banco de dados em Java usando JDBC
 
 ## 🛠️ Tecnologias
@@ -11,13 +11,13 @@ Projeto de estudo para praticar conexão com banco de dados em Java usando JDBC 
 - Maven
 - MySQL 8+ (mysql-connector-j 9.7.0)
 
-## 📁 Estrutura do projeto
+## Estrutura do projeto
 
 src/main/java/
  db/→ conexão e exceções customizadas
  application/→ classe de teste/execução
 
-## ⚙️ Como rodar
+## Como rodar
 
 1. Clone o repositório
 2. Crie um banco de dados no MySQL
@@ -25,7 +25,7 @@ src/main/java/
 4. Preencha `db.properties` com suas credenciais reais
 5. Execute `Program.java`
 
-## 📚 Aprendizados
+## Aprendizados
 
 - Configuração de projeto Maven (estrutura de pastas, dependências, compiler)
 - Leitura de arquivo de configuração via classpath (`getResourceAsStream`)
